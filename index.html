@@ -1,123 +1,337 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0iYiIgY3k9Ii40Ij48c3RvcCBzdG9wLWNvbG9yPSIjMTU1ZThmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcxODNhIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmUzYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTlhMmIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIHJ4PSI5MCIgZmlsbD0idXJsKCNiKSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkwIDkwSDMxMFYzMTBIOTBaIi8+PHBhdGggZD0iTTIwMCA0NEwzNTYgMjAwIDIwMCAzNTYgNDQgMjAwWiIvPjwvZz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSI5MiIgZmlsbD0iIzE5YzNjOSIvPgo8cmVjdCB4PSIxNzQiIHk9IjEzNiIgd2lkdGg9IjUyIiBoZWlnaHQ9Ijg4IiByeD0iMjYiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE1MiAxOTZhNDggNDggMCAwIDAgOTYgME0yMDAgMjQ0djI0TTE3NiAyNzBoNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==">
-<title>The AI X</title>
-<style>
-:root{--bg:#0b2a5b;--bg2:#0f4c81;--ink:#f4fbff;--card:#ffffff1a;--a:#19c3c9;--gold:#f2c14e;--on:#e0486b;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:1.5rem max(1rem,calc(50% - 15rem));color:var(--ink);font:1rem/1.5 system-ui,sans-serif;text-align:center;
-background:radial-gradient(circle at 50% 14rem,var(--bg2),var(--bg) 70%) fixed}
-h1{margin:0;font:700 1.9rem/1.2 Georgia,serif;color:var(--gold)}
-#mic{display:block;width:11rem;height:11rem;margin:2.5rem auto 2rem;border-radius:50%;border:4px solid var(--gold);background:var(--a);color:#062238;font:700 1.25rem system-ui;cursor:pointer;
-box-shadow:0 0 0 12px #19c3c933,0 0 0 26px #19c3c91a}
-#mic.on{background:var(--on);color:#fff;animation:p 1.2s infinite}
-@keyframes p{50%{box-shadow:0 0 0 22px #e0486b40,0 0 0 44px #e0486b14}}
-@media (prefers-reduced-motion:reduce){#mic.on{animation:none}}
-#status{min-height:1.5rem;margin-bottom:1rem}
-#log p{margin:.6rem 2rem .6rem 0;padding:.75rem 1rem;border-radius:1.2rem 1.2rem 1.2rem .25rem;background:var(--card);text-align:left;white-space:pre-wrap}
-#log p.me{margin:.6rem 0 .6rem 2rem;border-radius:1.2rem 1.2rem .25rem 1.2rem;background:var(--a);color:#062238}
-input,form button{font:inherit;padding:.75rem 1rem;border-radius:2rem;border:1px solid #ffffff55;background:var(--card);color:var(--ink)}
-input::placeholder{color:#cfe6f5}
-form{display:flex;gap:.5rem;margin-top:1rem}form input{flex:1;min-width:0}
-form button{background:var(--gold);color:#062238;border:0;font-weight:700;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-details{margin-top:2rem;opacity:.9}details input{width:100%}
-#logo{width:6.5rem;height:6.5rem;border-radius:1.6rem;box-shadow:0 12px 32px #0008}
-h1{margin-top:1rem;letter-spacing:.01em}
-.sub{margin:.25rem 0 0;color:#bfe3f2}
-#mic{margin-top:2rem;background:linear-gradient(145deg,#4be0e0,#12a9b8)}
-#mic.on{background:var(--on)}
-form{padding:.4rem;border-radius:3rem;background:#06163599}
-form input{border:0;background:transparent}
-body{background:#0a1335 url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMTQwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNYXggc2xpY2UiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMDUwYjI0Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMxMjJhNjYiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjNmEzZDdjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTU4YTVjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIxNDAwIiBmaWxsPSJ1cmwoI3MpIi8+PGNpcmNsZSBjeD0iMzMxIiBjeT0iMTU0IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjkiLz48Y2lyY2xlIGN4PSI3NCIgY3k9Ijg0MCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41MiIvPjxjaXJjbGUgY3g9IjU5IiBjeT0iNTE5IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjMyIi8+PGNpcmNsZSBjeD0iNDQ0IiBjeT0iNDI4IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ0Ii8+PGNpcmNsZSBjeD0iNTY0IiBjeT0iNDM0IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjgwIi8+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjI4IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+PGNpcmNsZSBjeD0iNDA2IiBjeT0iNTAiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzMiLz48Y2lyY2xlIGN4PSIxMzYiIGN5PSIyOTYiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zOSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjU4NCIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY0Ii8+PGNpcmNsZSBjeD0iNjk4IiBjeT0iMTg1IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+PGNpcmNsZSBjeD0iNjU0IiBjeT0iMTkyIiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3MjkiIGN5PSI2NCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NyIvPjxjaXJjbGUgY3g9IjUwOCIgY3k9IjY5NiIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjc3Ii8+PGNpcmNsZSBjeD0iNDc2IiBjeT0iNTk5IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTIiLz48Y2lyY2xlIGN4PSIyNTQiIGN5PSI4MTMiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIyNDkiIGN5PSI4MyIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMzUxIiBjeT0iNzQ2IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDciLz48Y2lyY2xlIGN4PSI3NCIgY3k9IjEyMCIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQwIi8+PGNpcmNsZSBjeD0iMzUwIiBjeT0iMTU1IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTUiLz48Y2lyY2xlIGN4PSI2ODQiIGN5PSI3OSIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUwIi8+PGNpcmNsZSBjeD0iMzU4IiBjeT0iNjA4IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjUiLz48Y2lyY2xlIGN4PSI0NjciIGN5PSI3MCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44NyIvPjxjaXJjbGUgY3g9IjQ4NSIgY3k9IjcxMyIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zNCIvPjxjaXJjbGUgY3g9IjcxOCIgY3k9IjMxNyIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ3Ii8+PGNpcmNsZSBjeD0iMzk1IiBjeT0iNjg0IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzEiLz48Y2lyY2xlIGN4PSI0NzIiIGN5PSIzNjMiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjciLz48Y2lyY2xlIGN4PSI1MDUiIGN5PSI2MCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43NiIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9Ijc1NiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NCIvPjxjaXJjbGUgY3g9IjUwOCIgY3k9IjgyIiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNTYyIiBjeT0iMjg0IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjc5Ii8+PGNpcmNsZSBjeD0iNTYzIiBjeT0iMjg1IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODkiLz48Y2lyY2xlIGN4PSI2OTkiIGN5PSIzODkiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzkiLz48Y2lyY2xlIGN4PSIxODAiIGN5PSIxNTQiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzAiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjQ5NiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40NiIvPjxjaXJjbGUgY3g9IjQiIGN5PSIxNDkiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42MiIvPjxjaXJjbGUgY3g9IjYyNCIgY3k9IjU3OSIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjg3Ii8+PGNpcmNsZSBjeD0iNzA3IiBjeT0iODc5IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNzk4IiBjeT0iODk1IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTQiLz48Y2lyY2xlIGN4PSI0MDMiIGN5PSIxMDYiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42OCIvPjxjaXJjbGUgY3g9IjYzIiBjeT0iMTk1IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjg5Ii8+PGNpcmNsZSBjeD0iNDUxIiBjeT0iMTY2IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUwIi8+PGNpcmNsZSBjeD0iNTMiIGN5PSIxMDQiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSI1NDkiIGN5PSIxMDMiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NyIvPjxjaXJjbGUgY3g9IjcyIiBjeT0iODk1IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY3Ii8+PGNpcmNsZSBjeD0iMTUyIiBjeT0iNjQ5IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODciLz48Y2lyY2xlIGN4PSI2MTYiIGN5PSIzNzIiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zNyIvPjxjaXJjbGUgY3g9IjQ5OSIgY3k9IjQ3NyIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjU5Ii8+PGNpcmNsZSBjeD0iODciIGN5PSIxNDciIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzUiLz48Y2lyY2xlIGN4PSI3NTgiIGN5PSIyNzEiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44MCIvPjxjaXJjbGUgY3g9IjE2NSIgY3k9IjUyOCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40MiIvPjxjaXJjbGUgY3g9IjU0MCIgY3k9IjM3MCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MSIvPjxjaXJjbGUgY3g9IjI3IiBjeT0iNzc2IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODkiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjcxMiIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iMTcxIiBjeT0iMzY0IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iNzk3IiBjeT0iNTE0IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjgiLz48Y2lyY2xlIGN4PSI2MjciIGN5PSI4MzAiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzgiLz48Y2lyY2xlIGN4PSI0MTAiIGN5PSI3NTciIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDIiLz48Y2lyY2xlIGN4PSI1MDQiIGN5PSIzNjQiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODkiLz48Y2lyY2xlIGN4PSIyODYiIGN5PSI0ODMiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40MiIvPjxjaXJjbGUgY3g9IjYxOSIgY3k9IjM1MiIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjc5Ii8+PGNpcmNsZSBjeD0iNzQwIiBjeT0iMzU3IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSIyMzIiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40MiIvPjxjaXJjbGUgY3g9IjIwOSIgY3k9IjQ5NCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41OSIvPjxjaXJjbGUgY3g9IjY2OCIgY3k9IjM1MiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44MCIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjM5NyIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41OSIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjQ0NCIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjM1Ii8+PGNpcmNsZSBjeD0iNzM5IiBjeT0iNDA1IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTQiLz48Y2lyY2xlIGN4PSI4NiIgY3k9Ijc0MiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40MCIvPjxjaXJjbGUgY3g9IjEzMCIgY3k9IjI4IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY1Ii8+PGNpcmNsZSBjeD0iNDc2IiBjeT0iODI1IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY3Ii8+PGNpcmNsZSBjeD0iNjEwIiBjeT0iNDg1IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzkiLz48Y2lyY2xlIGN4PSI1NjEiIGN5PSIxMzQiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzEiLz48Y2lyY2xlIGN4PSI3NDMiIGN5PSI2NjUiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjIiLz48Y2lyY2xlIGN4PSIxNDIiIGN5PSI0NDQiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODAiLz48Y2lyY2xlIGN4PSIyMTYiIGN5PSIyOCIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNTEzIiBjeT0iMjQ2IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDYiLz48Y2lyY2xlIGN4PSI0MjkiIGN5PSI4NTQiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzQiLz48Y2lyY2xlIGN4PSI3NTciIGN5PSIzNjIiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MCIvPjxjaXJjbGUgY3g9IjUyOSIgY3k9IjQzMCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42MiIvPjxjaXJjbGUgY3g9IjUzNiIgY3k9IjUyMiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44MiIvPjxjaXJjbGUgY3g9Ijc5NSIgY3k9IjE4NyIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43NyIvPjxjaXJjbGUgY3g9IjE1MyIgY3k9IjE3NiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41OCIvPjxjaXJjbGUgY3g9Ijc0MiIgY3k9IjEyMyIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41MCIvPjxjaXJjbGUgY3g9IjUzMCIgY3k9IjU0MyIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjc3Ii8+PGNpcmNsZSBjeD0iMTA4IiBjeT0iNTczIiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iMjgzIiBjeT0iNDMiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjAiLz48Y2lyY2xlIGN4PSI1NzUiIGN5PSIyOCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjYyNyIgY3k9IjUxNyIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjQ2MyIgY3k9IjUyMCIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYwIi8+PGNpcmNsZSBjeD0iMjUzIiBjeT0iNzE1IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIyMDciIGN5PSI4NjAiIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zOCIvPjxjaXJjbGUgY3g9IjEyNCIgY3k9IjQwMSIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ5Ii8+PGNpcmNsZSBjeD0iNjg3IiBjeT0iMjQ2IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzQiLz48Y2lyY2xlIGN4PSI2ODUiIGN5PSIzMTAiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODQiLz48Y2lyY2xlIGN4PSIxNTgiIGN5PSI3MzMiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zOSIvPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjQ3OCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43NSIvPjxjaXJjbGUgY3g9Ijk2IiBjeT0iNDA3IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDAiLz48Y2lyY2xlIGN4PSI2ODMiIGN5PSI4NTIiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDAiLz48Y2lyY2xlIGN4PSI0NDEiIGN5PSI1MjciIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41MCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjM2NSIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iMzc0IiBjeT0iMTkiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42MyIvPjxjaXJjbGUgY3g9IjQ1MSIgY3k9IjcyMCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41MyIvPjxjaXJjbGUgY3g9IjUyOSIgY3k9IjYzOCIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iNjUiIGN5PSIxMTUiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODgiLz48Y2lyY2xlIGN4PSIxMDciIGN5PSI4NiIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ2Ii8+PGNpcmNsZSBjeD0iNzk3IiBjeT0iMTg1IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzUiLz48Y2lyY2xlIGN4PSI0MzIiIGN5PSI4NjkiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NCIvPjxjaXJjbGUgY3g9IjU0OSIgY3k9IjUyNyIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iOTEiIGN5PSIyODUiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzgiLz48Y2lyY2xlIGN4PSIxODciIGN5PSI0MzUiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDYiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjY0OSIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43OCIvPjxjaXJjbGUgY3g9Ijg1IiBjeT0iNjIyIiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjM0Ii8+PGNpcmNsZSBjeD0iMTI0IiBjeT0iNDY0IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjUwIi8+PGNpcmNsZSBjeD0iNTY2IiBjeT0iNDI3IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjciLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjUzOSIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44NiIvPjxjaXJjbGUgY3g9IjE2NSIgY3k9IjI2OCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC40MSIvPjxjaXJjbGUgY3g9IjMxOSIgY3k9IjY0MyIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYyIi8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMjk2IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjAiLz48Y2lyY2xlIGN4PSIxODIiIGN5PSIyNzciIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43OCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjM3IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjMxIi8+PGNpcmNsZSBjeD0iNTE3IiBjeT0iNTY0IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjYxIi8+PGNpcmNsZSBjeD0iMjUxIiBjeT0iNDU3IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjY5Ii8+PGNpcmNsZSBjeD0iNjY1IiBjeT0iNDQyIiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjMiLz48Y2lyY2xlIGN4PSI0MDIiIGN5PSI1MTgiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC43MSIvPjxjaXJjbGUgY3g9IjIzNSIgY3k9IjM1MCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC44MCIvPjxjaXJjbGUgY3g9IjcyMyIgY3k9Ijc0NiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41NCIvPjxjaXJjbGUgY3g9IjM1NSIgY3k9IjU1IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjMxIi8+PGNpcmNsZSBjeD0iNjQwIiBjeT0iNzU4IiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTYiLz48Y2lyY2xlIGN4PSI1NiIgY3k9Ijg2IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODIiLz48Y2lyY2xlIGN4PSI2ODYiIGN5PSIyODgiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjQ3MCIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC4zOSIvPjxjaXJjbGUgY3g9IjQ1NiIgY3k9IjMiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41MiIvPjxjaXJjbGUgY3g9IjMzNiIgY3k9IjU2MCIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iMzE2IiBjeT0iMjIzIiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDEiLz48Y2lyY2xlIGN4PSIzNDMiIGN5PSIzOTAiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNTgiLz48Y2lyY2xlIGN4PSI1MTQiIGN5PSI2NzEiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSI3OTQiIGN5PSI1IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ2Ii8+PGNpcmNsZSBjeD0iOTEiIGN5PSIxNDciIHI9IjIuNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42NSIvPjxjaXJjbGUgY3g9IjQwMyIgY3k9IjIzIiByPSIxLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIyMzgiIGN5PSI4NiIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC42OSIvPjxjaXJjbGUgY3g9IjczMyIgY3k9IjgwMiIgcj0iMi41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjc2Ii8+PGNpcmNsZSBjeD0iNzM3IiBjeT0iNTA2IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjQ3Ii8+PGNpcmNsZSBjeD0iNjMzIiBjeT0iNjU4IiByPSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjMzIi8+PGNpcmNsZSBjeD0iNzMyIiBjeT0iNTI1IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzQiLz48Y2lyY2xlIGN4PSI1MTciIGN5PSIxNDIiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuODAiLz48Y2lyY2xlIGN4PSI1OTgiIGN5PSI4MTciIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMzUiLz48Y2lyY2xlIGN4PSI0MiIgY3k9IjEzNiIgcj0iMS41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjg4Ii8+PGNpcmNsZSBjeD0iMzg1IiBjeT0iODU1IiByPSIyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNjQiLz48Y2lyY2xlIGN4PSI2NDIiIGN5PSIxOSIgcj0iMSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iMC41OSIvPjxjaXJjbGUgY3g9IjMiIGN5PSI0NjciIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuNzUiLz48Y2lyY2xlIGN4PSI2NjAiIGN5PSIxNzAiIHI9IjU1IiBmaWxsPSIjZmZlM2EwIi8+PGNpcmNsZSBjeD0iNjM1IiBjeT0iMTU1IiByPSI1MCIgZmlsbD0iIzA4MTEyZiIvPjxwYXRoIGZpbGw9IiMwYTEzMzUiIGQ9Ik01NyAxNDAwTDY0IDEwMTBoMjJMOTMgMTQwMFoiLz48cmVjdCB4PSI1OCIgeT0iOTk4IiB3aWR0aD0iMzQiIGhlaWdodD0iMTQiIGZpbGw9IiMwYTEzMzUiLz48cGF0aCBmaWxsPSIjMTljM2M5IiBkPSJNNjIuMCA5OThDNTguMDk5OTk5OTk5OTk5OTk0IDk4NS4wIDY5LjggOTgxLjEgNzUgOTczLjNDODAuMiA5ODEuMSA5MS45IDk4NS4wIDg4LjAgOTk4WiIvPjxwYXRoIHN0cm9rZT0iI2YyYzE0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNzUgOTczLjN2LTMwIi8+PHBhdGggZmlsbD0iIzBhMTMzNSIgZD0iTTcwNyAxNDAwTDcxNCAxMDEwaDIyTDc0MyAxNDAwWiIvPjxyZWN0IHg9IjcwOCIgeT0iOTk4IiB3aWR0aD0iMzQiIGhlaWdodD0iMTQiIGZpbGw9IiMwYTEzMzUiLz48cGF0aCBmaWxsPSIjMTljM2M5IiBkPSJNNzEyLjAgOTk4QzcwOC4xIDk4NS4wIDcxOS44IDk4MS4xIDcyNSA5NzMuM0M3MzAuMiA5ODEuMSA3NDEuOSA5ODUuMCA3MzguMCA5OThaIi8+PHBhdGggc3Ryb2tlPSIjZjJjMTRlIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik03MjUgOTczLjN2LTMwIi8+PHBhdGggZmlsbD0iIzEyODQ5YSIgZD0iTTEzNS4wIDEyMjBDMTEyLjUgMTE0NS4wIDE4MC4wIDExMjIuNSAyMTAgMTA3Ny41QzI0MC4wIDExMjIuNSAzMDcuNSAxMTQ1LjAgMjg1LjAgMTIyMFoiLz48cGF0aCBzdHJva2U9IiNmMmMxNGUiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIxMCAxMDc3LjV2LTMwIi8+PHJlY3QgeD0iMTM1LjAiIHk9IjEyMjAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTgwIiBmaWxsPSIjMGExMzM1Ii8+PHBhdGggZmlsbD0iIzEyODQ5YSIgZD0iTTUxNS4wIDEyMjBDNDkyLjUgMTE0NS4wIDU2MC4wIDExMjIuNSA1OTAgMTA3Ny41QzYyMC4wIDExMjIuNSA2ODcuNSAxMTQ1LjAgNjY1LjAgMTIyMFoiLz48cGF0aCBzdHJva2U9IiNmMmMxNGUiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTU5MCAxMDc3LjV2LTMwIi8+PHJlY3QgeD0iNTE1LjAiIHk9IjEyMjAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTgwIiBmaWxsPSIjMGExMzM1Ii8+PHBhdGggZmlsbD0iIzE5YTdiNSIgZD0iTTI4MC4wIDExNjBDMjQ0LjAgMTA0MC4wIDM1Mi4wIDEwMDQuMCA0MDAgOTMyLjBDNDQ4LjAgMTAwNC4wIDU1Ni4wIDEwNDAuMCA1MjAuMCAxMTYwWiIvPjxwYXRoIHN0cm9rZT0iI2YyYzE0ZSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNDAwIDkzMi4wdi0zMCIvPjxyZWN0IHg9IjI4MC4wIiB5PSIxMTYwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0iIzBhMTMzNSIvPjxwYXRoIGZpbGw9IiMwYTEzMzUiIGQ9Ik0wIDEyNzBIODAwVjE0MDBIMFoiLz48cGF0aCBmaWxsPSIjZjJjMTRlIiBvcGFjaXR5PSIuOCIgZD0iTTEyMCAxMzYwdi00MHExOC0zNiAzNiAwdjQwWiIvPjxwYXRoIGZpbGw9IiNmMmMxNGUiIG9wYWNpdHk9Ii44IiBkPSJNMjAwIDEzNjB2LTQwcTE4LTM2IDM2IDB2NDBaIi8+PHBhdGggZmlsbD0iI2YyYzE0ZSIgb3BhY2l0eT0iLjgiIGQ9Ik0yODAgMTM2MHYtNDBxMTgtMzYgMzYgMHY0MFoiLz48cGF0aCBmaWxsPSIjZjJjMTRlIiBvcGFjaXR5PSIuOCIgZD0iTTM2MCAxMzYwdi00MHExOC0zNiAzNiAwdjQwWiIvPjxwYXRoIGZpbGw9IiNmMmMxNGUiIG9wYWNpdHk9Ii44IiBkPSJNNDQwIDEzNjB2LTQwcTE4LTM2IDM2IDB2NDBaIi8+PHBhdGggZmlsbD0iI2YyYzE0ZSIgb3BhY2l0eT0iLjgiIGQ9Ik01MjAgMTM2MHYtNDBxMTgtMzYgMzYgMHY0MFoiLz48cGF0aCBmaWxsPSIjZjJjMTRlIiBvcGFjaXR5PSIuOCIgZD0iTTYwMCAxMzYwdi00MHExOC0zNiAzNiAwdjQwWiIvPjxwYXRoIGZpbGw9IiNmMmMxNGUiIG9wYWNpdHk9Ii44IiBkPSJNNjgwIDEzNjB2LTQwcTE4LTM2IDM2IDB2NDBaIi8+PC9zdmc+) center bottom/cover fixed;padding-bottom:12rem}
-#log p:not(.me){background:#0a1335e6;border:1px solid #ffffff33}
-form{background:#061635e6}
-details{background:#061635cc;padding:.6rem;border-radius:1rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>The AI X Pro</title>
+  <style>
+    :root{
+      --bg:#070b16; --bg2:#101933; --card:rgba(16,25,51,.78); --line:rgba(255,255,255,.12);
+      --ink:#f5f7ff; --muted:#a6b2d6; --accent:#2dd4bf; --gold:#fbbf24; --danger:#f43f5e;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100dvh;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 50% 12%,var(--bg2),var(--bg) 72%) fixed;overflow-x:hidden}
+    .wrap{max-width:860px;margin:0 auto;padding:1.25rem 1rem 3rem;display:flex;flex-direction:column;gap:1rem}
+    header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:.65rem}
+    .badge{font-size:.75rem;padding:.25rem .55rem;border-radius:999px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.35);color:#99f6e4;font-weight:600}
+    h1{margin:0;font-size:1.35rem;letter-spacing:.02em}
+    .sub{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+
+    .orb-box{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.1rem 0 .4rem}
+    .orb{
+      width:128px;height:128px;border-radius:50%;border:0;cursor:pointer;position:relative;
+      background:radial-gradient(circle at 32% 28%,#fef08a 0%,#f59e0b 28%,#0ea5e9 68%,#1d4ed8 100%);
+      box-shadow:0 0 28px rgba(45,212,191,.35),0 0 60px rgba(29,78,216,.35),inset 0 0 22px rgba(255,255,255,.35);
+      color:#061021;font-weight:800;font-size:1rem;transition:transform .2s ease,box-shadow .25s ease;
+      animation:idleFloat 4.2s ease-in-out infinite;
+    }
+    .orb:hover{transform:scale(1.04)}
+    .orb.listening{
+      background:radial-gradient(circle at 35% 30%,#fecdd3 0%,#f43f5e 45%,#9f1239 100%);
+      box-shadow:0 0 36px rgba(244,63,94,.75),0 0 78px rgba(244,63,94,.4);
+      color:#fff;animation:pulseFast .95s ease-in-out infinite;
+    }
+    .orb.speaking{
+      background:radial-gradient(circle at 35% 30%,#a7f3d0 0%,#10b981 48%,#0f766e 100%);
+      box-shadow:0 0 38px rgba(16,185,129,.78),0 0 80px rgba(45,212,191,.45);
+      color:#03221c;animation:pulseWave .65s ease-in-out infinite;
+    }
+    @keyframes idleFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.03)}}
+    @keyframes pulseFast{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+    @keyframes pulseWave{0%,100%{transform:scale(.97)}50%{transform:scale(1.12)}}
+
+    .status{min-height:1.4rem;text-align:center;color:var(--muted);font-size:.92rem}
+    .log{display:flex;flex-direction:column;gap:.75rem}
+    .msg{padding:.9rem 1rem;border-radius:1rem;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);line-height:1.5;white-space:pre-wrap;word-break:break-word}
+    .msg.user{align-self:flex-end;max-width:86%;background:rgba(37,99,235,.28);border-color:rgba(96,165,250,.4)}
+    .msg.ai{align-self:flex-start;max-width:94%}
+    .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.55rem;margin-top:.7rem}
+    .media-grid img{width:100%;height:110px;object-fit:cover;border-radius:.65rem;border:1px solid var(--line);background:#0b1020}
+    .links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+    .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .7rem;border-radius:999px;font-size:.82rem;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line)}
+    .chip:hover{border-color:var(--accent)}
+
+    form{display:flex;gap:.55rem;margin-top:.25rem}
+    input,select,button{font:inherit;color:var(--ink)}
+    input[type="text"],input[type="password"]{flex:1;min-width:0;padding:.82rem .95rem;border-radius:.9rem;border:1px solid var(--line);background:rgba(10,16,34,.85)}
+    button.send{padding:.82rem 1.15rem;border-radius:.9rem;border:0;background:var(--gold);color:#091120;font-weight:700;cursor:pointer}
+    button.ghost{padding:.55rem .8rem;border-radius:.75rem;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font-size:.85rem}
+
+    details{border:1px solid var(--line);border-radius:1rem;background:var(--card);padding:.8rem 1rem}
+    summary{cursor:pointer;font-weight:700}
+    .settings-grid{display:grid;gap:.7rem;margin-top:.75rem}
+    .row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+    .row label{font-size:.88rem;color:var(--muted);min-width:170px}
+    .hint{font-size:.8rem;color:var(--muted);margin:0}
+  </style>
 </head>
 <body>
-<img id="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+CjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0iYiIgY3k9Ii40Ij48c3RvcCBzdG9wLWNvbG9yPSIjMTU1ZThmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcxODNhIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmUzYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTlhMmIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIHJ4PSI5MCIgZmlsbD0idXJsKCNiKSIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTkwIDkwSDMxMFYzMTBIOTBaIi8+PHBhdGggZD0iTTIwMCA0NEwzNTYgMjAwIDIwMCAzNTYgNDQgMjAwWiIvPjwvZz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSI5MiIgZmlsbD0iIzE5YzNjOSIvPgo8cmVjdCB4PSIxNzQiIHk9IjEzNiIgd2lkdGg9IjUyIiBoZWlnaHQ9Ijg4IiByeD0iMjYiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTE1MiAxOTZhNDggNDggMCAwIDAgOTYgME0yMDAgMjQ0djI0TTE3NiAyNzBoNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==" alt="The AI X logotipi">
-<h1>The AI X</h1>
-<p class="sub">Savolingizni ayting, ovozli javob beraman</p>
-<button id="mic">Gapiring</button>
-<div id="status" role="status">Avval pastda API kalitni kiriting.</div>
-<div id="log"></div>
-<form id="f"><input id="q" placeholder="Yoki shu yerga yozing" aria-label="Savol"><button>Yuborish</button></form>
-<details><summary>Sozlama</summary>
-<p>Google AI Studio kaliti faqat shu brauzerda saqlanadi.</p>
-<input id="key" type="password" placeholder="API kalit" aria-label="API kalit">
-</details>
-<script>
-const $=id=>document.getElementById(id), history=[];
-try{$('key').value=localStorage.getItem('gkey')||''}catch(e){}
-if($('key').value)$('status').textContent='Tayyor.';
-$('key').onchange=()=>{try{localStorage.setItem('gkey',$('key').value.trim())}catch(e){}$('status').textContent='Kalit kiritildi.'};
-function add(text,cls){const p=document.createElement('p');p.textContent=text;p.className=cls;$('log').append(p);p.scrollIntoView()}
-let ac, src;
-function unlock(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();src?.stop();window.speechSynthesis?.cancel()}
-async function speak(text){
-  try{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent',{
-      method:'POST',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','x-goog-api-key':$('key').value.trim()},
-      body:JSON.stringify({contents:[{role:'user',parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}}}})
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>The AI X Pro</h1>
+          <p class="sub">Ovozli + matnli yordamchi, rasm/video qidiruv va PWA</p>
+        </div>
+        <span class="badge">FREE / PWA</span>
+      </div>
+      <div class="row">
+        <button class="ghost" id="installBtn" type="button" hidden>O‘rnatish</button>
+        <button class="ghost" id="clearBtn" type="button">Tozalash</button>
+      </div>
+    </header>
+
+    <section class="orb-box">
+      <button id="mic" class="orb" type="button" aria-label="Gapirish">Gapiring</button>
+      <div id="status" class="status">Sozlamalarda Gemini API kalitni kiriting (yoki savol yozing).</div>
+    </section>
+
+    <main id="log" class="log" aria-live="polite"></main>
+
+    <form id="f">
+      <input id="q" type="text" placeholder="Savol yozing yoki rasm/video qidiring..." autocomplete="off">
+      <button class="send" type="submit">Yuborish</button>
+    </form>
+
+    <details>
+      <summary>Sozlamalar (API kalit, ovoz limiti, qidiruv)</summary>
+      <div class="settings-grid">
+        <div class="row">
+          <label for="key">Google AI Studio API Key</label>
+          <input id="key" type="password" placeholder="AIza...">
+        </div>
+        <div class="row">
+          <label for="fallbackMode">Limit tugasa (TTS)</label>
+          <select id="fallbackMode">
+            <option value="text">Faqat matn (robot ovozsiz)</option>
+            <option value="browser">Brauzer ovozi (zaxira)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="mediaToggle">Rasm va video havolalar</label>
+          <select id="mediaToggle">
+            <option value="on">Yoqilgan (Wikimedia + YouTube/Google)</option>
+            <option value="off">O‘chirilgan</option>
+          </select>
+        </div>
+        <p class="hint">Kalit faqat shu brauzerda (<code>localStorage</code>) saqlanadi. GitHub Pages’da hech qanday pullik server shart emas.</p>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const history = [];
+    let ac, src, rec, recognizing = false, deferredPrompt = null;
+
+    const savedKey = localStorage.getItem('taix_key') || localStorage.getItem('gkey') || '';
+    const savedMode = localStorage.getItem('taix_tts_mode') || 'text';
+    const savedMedia = localStorage.getItem('taix_media') || 'on';
+    $('key').value = savedKey;
+    $('fallbackMode').value = savedMode;
+    $('mediaToggle').value = savedMedia;
+
+    $('key').addEventListener('change', () => {
+      localStorage.setItem('taix_key', $('key').value.trim());
+      $('status').textContent = $('key').value.trim() ? 'API kalit saqlandi.' : 'API kalit kiritilmagan.';
     });
-    const d=await r.json();
-    if(!r.ok)throw new Error(r.status===429?'ovoz limiti tugadi':d.error?.message||r.status);
-    const bin=atob(d.candidates[0].content.parts[0].inlineData.data), n=bin.length;
-    const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
-    let buf;
-    if(bin.startsWith('RIFF'))buf=await ac.decodeAudioData(bytes.buffer);
-    else{const v=new DataView(bytes.buffer);buf=ac.createBuffer(1,n>>1,24000);const o=buf.getChannelData(0);for(let i=0;i<o.length;i++)o[i]=v.getInt16(i*2,true)/32768}
-    src?.stop();src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start();
-    $('status').textContent='Tayyor.';
-  }catch(e){$('status').textContent='Yangi ovoz ishlamadi ('+e.message+'), oddiy ovoz o‘qiydi.';oldSpeak(text)}
-}
-function oldSpeak(text){
-  if(!window.speechSynthesis)return;
-  const v=speechSynthesis.getVoices(), voice=v.find(x=>x.lang.startsWith('uz'))||v.find(x=>x.lang.startsWith('tr'));
-  const u=new SpeechSynthesisUtterance(text);
-  if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='uz-UZ';
-  speechSynthesis.cancel();speechSynthesis.speak(u);
-}
-let busy=false;
-async function ask(text){
-  if(busy){$('status').textContent='Oldingi javobni kutyapman…';return}
-  const key=$('key').value.trim();
-  if(!key){$('status').textContent='Sozlamani ochib, API kalitni kiriting.';return}
-  busy=true;add(text,'me');$('status').textContent='O‘ylayapman…';
-  const turn={role:'user',parts:[{text}]};
-  try{
-    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
-      method:'POST',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:'Sen The AI X ovozli yordamchisisan. O‘zbek tilida, qisqa va oddiy javob ber. Belgilar va ro‘yxatlarsiz yoz.'}]},contents:[...history,turn]})
+    $('fallbackMode').addEventListener('change', () => localStorage.setItem('taix_tts_mode', $('fallbackMode').value));
+    $('mediaToggle').addEventListener('change', () => localStorage.setItem('taix_media', $('mediaToggle').value));
+    $('clearBtn').addEventListener('click', () => { history.length = 0; $('log').innerHTML = ''; $('status').textContent = 'Suhbat tozalandi.'; });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      $('installBtn').hidden = false;
     });
-    const d=await r.json();
-    if(!r.ok)throw new Error(r.status===429?'Bepul limit tugadi, keyinroq urinib ko‘ring.':d.error?.message||r.status);
-    const a=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
-    if(!a)throw new Error('Javob kelmadi, qayta so‘rang.');
-    history.push(turn,{role:'model',parts:[{text:a}]});history.splice(0,history.length-12);
-    add(a,'ai');$('status').textContent='Ovoz tayyorlanmoqda…';speak(a);
-  }catch(e){const m=e.name==='TimeoutError'?'30 soniyada javob kelmadi. Qayta urinib ko‘ring.':e.message;$('status').textContent='Xato: '+m;add('Xato: '+m,'ai')}
-  finally{busy=false}
-}
-$('f').onsubmit=e=>{e.preventDefault();unlock();const t=$('q').value.trim();if(t){$('q').value='';ask(t)}};
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec, on=false;
-$('mic').onclick=()=>{
-  unlock();
-  if(!SR){$('status').textContent='Bu brauzer ovozni tanimaydi. Chrome’da oching yoki yozing.';return}
-  if(on){rec.stop();return}
-  window.speechSynthesis?.cancel();
-  rec=new SR();rec.lang='uz-UZ';
-  rec.onstart=()=>{on=true;$('mic').className='on';$('mic').textContent='Eshityapman';$('status').textContent='Gapiring…'};
-  rec.onresult=e=>ask(e.results[0][0].transcript);
-  rec.onerror=e=>$('status').textContent='Mikrofon xatosi: '+e.error;
-  rec.onend=()=>{on=false;$('mic').className='';$('mic').textContent='Gapiring'};
-  rec.start();
-};
-</script>
+    $('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      $('installBtn').hidden = true;
+    });
+
+    function setOrb(state, text){
+      const orb = $('mic');
+      orb.classList.remove('listening', 'speaking');
+      if (state) orb.classList.add(state);
+      orb.textContent = state === 'listening' ? 'Tinglayapman...' : state === 'speaking' ? 'Gapiryapman...' : 'Gapiring';
+      if (text) $('status').textContent = text;
+    }
+
+    function stopAudio(){
+      try { src?.stop(); } catch {}
+      try { window.speechSynthesis?.cancel(); } catch {}
+    }
+
+    function addMsg(role, text, media = null){
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+
+      if (role === 'ai' && media && $('mediaToggle').value === 'on') {
+        if (media.images?.length) {
+          const grid = document.createElement('div');
+          grid.className = 'media-grid';
+          media.images.forEach(img => {
+            const el = document.createElement('img');
+            el.src = img.url;
+            el.alt = img.title || 'Rasm';
+            el.loading = 'lazy';
+            grid.appendChild(el);
+          });
+          div.appendChild(grid);
+        }
+        const links = document.createElement('div');
+        links.className = 'links';
+        const qEnc = encodeURIComponent(media.query);
+        links.innerHTML = `
+          <a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qEnc}">YouTube video</a>
+          <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${qEnc}">Google rasmlar</a>
+          <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=${qEnc}">Google qidiruv</a>
+        `;
+        div.appendChild(links);
+      }
+
+      $('log').appendChild(div);
+      div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    async function fetchWikimediaImages(query){
+      try {
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=400&format=json&origin=*&gsrsearch=${encodeURIComponent(query)}`;
+        const r = await fetch(url);
+        const d = await r.json();
+        const pages = Object.values(d?.query?.pages || {});
+        return pages
+          .map(p => ({ title: p.title, url: p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url }))
+          .filter(x => x.url && /\.(jpe?g|png|webp)$/i.test(x.url));
+      } catch {
+        return [];
+      }
+    }
+
+    async function speakGemini(text, apiKey){
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') await ac.resume();
+      stopAudio();
+      setOrb('speaking', 'Tabiiy ovoz tayyorlanmoqda...');
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text }] }],
+            generationConfig: { responseModalities: ['AUDIO'] }
+          })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d?.error?.message || ('HTTP ' + r.status));
+        const b64 = d?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+        if (!b64) throw new Error('Audio qaytmadi');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const buf = ac.createBuffer(1, Math.floor(bytes.length / 2), 24000);
+        const ch = buf.getChannelData(0);
+        const view = new DataView(bytes.buffer);
+        for (let i = 0; i < ch.length; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
+        src = ac.createBufferSource();
+        src.buffer = buf;
+        src.connect(ac.destination);
+        src.onended = () => setOrb('', 'Tayyor.');
+        src.start();
+      } catch {
+        if ($('fallbackMode').value === 'browser' && window.speechSynthesis) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'uz-UZ';
+          u.onend = () => setOrb('', 'Tayyor.');
+          window.speechSynthesis.speak(u);
+        } else {
+          setOrb('', 'Ovoz limiti tugadi — faqat matn rejimi faol.');
+        }
+      }
+    }
+
+    async function ask(prompt){
+      const text = prompt.trim();
+      if (!text) return;
+      const apiKey = $('key').value.trim();
+      if (!apiKey) {
+        $('status').textContent = 'Avval Sozlamalar bo‘limiga Google AI Studio API kalitni kiriting.';
+        return;
+      }
+      addMsg('user', text);
+      history.push({ role: 'user', parts: [{ text }] });
+      setOrb('listening', 'Javob tayyorlanmoqda...');
+
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({ contents: history.slice(-12) })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d?.error?.message || ('HTTP ' + r.status));
+        const reply = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || 'Javob bo‘sh.';
+        history.push({ role: 'model', parts: [{ text: reply }] });
+
+        const images = $('mediaToggle').value === 'on' ? await fetchWikimediaImages(text) : [];
+        addMsg('ai', reply, { query: text, images });
+        await speakGemini(reply.slice(0, 900), apiKey);
+      } catch (err) {
+        setOrb('', 'Xato: ' + err.message);
+        addMsg('ai', 'Xatolik yuz berdi: ' + err.message);
+      }
+    }
+
+    $('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = $('q').value;
+      $('q').value = '';
+      ask(q);
+    });
+
+    $('mic').addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        $('status').textContent = 'Bu brauzerda ovozli kiritish yo‘q — matn yozing.';
+        return;
+      }
+      if (recognizing) { rec?.stop(); return; }
+      stopAudio();
+      rec = new SR();
+      rec.lang = 'uz-UZ';
+      rec.interimResults = false;
+      rec.onstart = () => { recognizing = true; setOrb('listening', 'Gapiring...'); };
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || '';
+        if (transcript) ask(transcript);
+      };
+      rec.onerror = () => { recognizing = false; setOrb('', 'Ovoz aniqlanmadi.'); };
+      rec.onend = () => { recognizing = false; if ($('mic').classList.contains('listening')) setOrb('', 'Tayyor.'); };
+      rec.start();
+    });
+
+    // Minimal inline PWA manifest (bepul, qo'shimcha faylsiz)
+    const manifest = {
+      name: 'The AI X Pro',
+      short_name: 'AI X Pro',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#070b16',
+      theme_color: '#0b1020'
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const mLink = document.createElement('link');
+    mLink.rel = 'manifest';
+    mLink.href = URL.createObjectURL(mBlob);
+    document.head.appendChild(mLink);
+  </script>
 </body>
 </html>
