@@ -3,225 +3,343 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#070d1f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>The AI X Pro</title>
   <style>
     :root{
-      --bg:#070b16; --bg2:#101933; --card:rgba(16,25,51,.78); --line:rgba(255,255,255,.12);
-      --ink:#f5f7ff; --muted:#a6b2d6; --accent:#2dd4bf; --gold:#fbbf24; --danger:#f43f5e;
+      --bg:#060a17; --bg2:#0f1d3d; --panel:rgba(13,22,46,.82); --panel2:rgba(20,33,66,.92);
+      --line:rgba(255,255,255,.12); --ink:#f4f7ff; --muted:#9fb0d9;
+      --cyan:#2dd4bf; --blue:#3b82f6; --gold:#fbbf24; --rose:#fb7185; --emerald:#10b981;
     }
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100dvh;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 50% 12%,var(--bg2),var(--bg) 72%) fixed;overflow-x:hidden}
-    .wrap{max-width:860px;margin:0 auto;padding:1.25rem 1rem 3rem;display:flex;flex-direction:column;gap:1rem}
-    header{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
-    .brand{display:flex;align-items:center;gap:.65rem}
-    .badge{font-size:.75rem;padding:.25rem .55rem;border-radius:999px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.35);color:#99f6e4;font-weight:600}
-    h1{margin:0;font-size:1.35rem;letter-spacing:.02em}
-    .sub{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
-
-    .orb-box{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.1rem 0 .4rem}
-    .orb{
-      width:128px;height:128px;border-radius:50%;border:0;cursor:pointer;position:relative;
-      background:radial-gradient(circle at 32% 28%,#fef08a 0%,#f59e0b 28%,#0ea5e9 68%,#1d4ed8 100%);
-      box-shadow:0 0 28px rgba(45,212,191,.35),0 0 60px rgba(29,78,216,.35),inset 0 0 22px rgba(255,255,255,.35);
-      color:#061021;font-weight:800;font-size:1rem;transition:transform .2s ease,box-shadow .25s ease;
-      animation:idleFloat 4.2s ease-in-out infinite;
+    html,body{
+      margin:0;min-height:100dvh;color:var(--ink);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%,rgba(59,130,246,.22),transparent 42%),
+        radial-gradient(circle at 80% 18%,rgba(45,212,191,.18),transparent 45%),
+        linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+      overflow-x:hidden;
     }
-    .orb:hover{transform:scale(1.04)}
+    .app{max-width:900px;margin:0 auto;padding:1rem .95rem 3.5rem;display:flex;flex-direction:column;gap:1rem}
+
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+      padding:.85rem 1rem;border-radius:1.15rem;border:1px solid var(--line);background:var(--panel);
+      backdrop-filter:blur(14px);position:sticky;top:.6rem;z-index:20;
+    }
+    .title-wrap{display:flex;align-items:center;gap:.7rem}
+    .logo-dot{
+      width:14px;height:14px;border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),var(--cyan));
+      box-shadow:0 0 16px rgba(45,212,191,.7);
+    }
+    h1{margin:0;font-size:1.15rem;letter-spacing:.02em}
+    .sub{margin:.1rem 0 0;font-size:.82rem;color:var(--muted)}
+    .actions{display:flex;gap:.45rem;flex-wrap:wrap}
+
+    button,input,select{font:inherit;color:var(--ink)}
+    .btn{
+      border:1px solid var(--line);background:rgba(255,255,255,.06);
+      padding:.52rem .78rem;border-radius:.75rem;cursor:pointer;font-size:.84rem;
+      transition:transform .15s ease,border-color .15s ease,background .15s ease;
+    }
+    .btn:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.11)}
+    .btn:active{transform:scale(.97)}
+    .btn.gold{background:var(--gold);color:#081020;border-color:transparent;font-weight:700}
+    .btn.danger{border-color:rgba(251,113,133,.4);color:#fecdd3}
+
+    .stage{
+      display:flex;flex-direction:column;align-items:center;gap:.75rem;
+      padding:1.3rem 1rem 1rem;border-radius:1.35rem;border:1px solid var(--line);background:var(--panel);
+    }
+    .orb-wrap{position:relative;display:grid;place-items:center;width:154px;height:154px}
+    .ring{
+      position:absolute;inset:0;border-radius:50%;
+      border:1px solid rgba(45,212,191,.32);
+      animation:spin 12s linear infinite;
+    }
+    .ring::after{
+      content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;border-radius:50%;
+      background:var(--gold);box-shadow:0 0 12px var(--gold);transform:translateX(-50%);
+    }
+    .orb{
+      width:124px;height:124px;border-radius:50%;border:0;cursor:pointer;
+      background:radial-gradient(circle at 30% 28%,#fef08a 0%,#f59e0b 32%,#06b6d4 72%,#1d4ed8 100%);
+      box-shadow:0 0 32px rgba(59,130,246,.42),0 0 64px rgba(45,212,191,.22),inset 0 0 22px rgba(255,255,255,.35);
+      color:#061022;font-weight:800;font-size:.98rem;
+      animation:floatOrb 4s ease-in-out infinite;transition:transform .2s ease;
+    }
     .orb.listening{
-      background:radial-gradient(circle at 35% 30%,#fecdd3 0%,#f43f5e 45%,#9f1239 100%);
-      box-shadow:0 0 36px rgba(244,63,94,.75),0 0 78px rgba(244,63,94,.4);
-      color:#fff;animation:pulseFast .95s ease-in-out infinite;
+      background:radial-gradient(circle at 35% 30%,#ffe4e6 0%,#f43f5e 48%,#881337 100%);
+      box-shadow:0 0 40px rgba(244,63,94,.78);color:#fff;animation:pulseListen .85s ease-in-out infinite;
     }
     .orb.speaking{
-      background:radial-gradient(circle at 35% 30%,#a7f3d0 0%,#10b981 48%,#0f766e 100%);
-      box-shadow:0 0 38px rgba(16,185,129,.78),0 0 80px rgba(45,212,191,.45);
-      color:#03221c;animation:pulseWave .65s ease-in-out infinite;
+      background:radial-gradient(circle at 35% 30%,#a7f3d0 0%,#10b981 50%,#065f46 100%);
+      box-shadow:0 0 40px rgba(16,185,129,.78);color:#03221c;animation:pulseSpeak .62s ease-in-out infinite;
     }
-    @keyframes idleFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.03)}}
-    @keyframes pulseFast{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-    @keyframes pulseWave{0%,100%{transform:scale(.97)}50%{transform:scale(1.12)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes floatOrb{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @keyframes pulseListen{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+    @keyframes pulseSpeak{0%,100%{transform:scale(.97)}50%{transform:scale(1.11)}}
 
-    .status{min-height:1.4rem;text-align:center;color:var(--muted);font-size:.92rem}
-    .log{display:flex;flex-direction:column;gap:.75rem}
-    .msg{padding:.9rem 1rem;border-radius:1rem;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);line-height:1.5;white-space:pre-wrap;word-break:break-word}
-    .msg.user{align-self:flex-end;max-width:86%;background:rgba(37,99,235,.28);border-color:rgba(96,165,250,.4)}
-    .msg.ai{align-self:flex-start;max-width:94%}
-    .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.55rem;margin-top:.7rem}
-    .media-grid img{width:100%;height:110px;object-fit:cover;border-radius:.65rem;border:1px solid var(--line);background:#0b1020}
-    .links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
-    .chip{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .7rem;border-radius:999px;font-size:.82rem;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line)}
-    .chip:hover{border-color:var(--accent)}
+    .status{font-size:.9rem;color:var(--muted);text-align:center;max-width:620px}
+    .pills{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+    .pill{font-size:.76rem;padding:.28rem .62rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
 
-    form{display:flex;gap:.55rem;margin-top:.25rem}
-    input,select,button{font:inherit;color:var(--ink)}
-    input[type="text"],input[type="password"]{flex:1;min-width:0;padding:.82rem .95rem;border-radius:.9rem;border:1px solid var(--line);background:rgba(10,16,34,.85)}
-    button.send{padding:.82rem 1.15rem;border-radius:.9rem;border:0;background:var(--gold);color:#091120;font-weight:700;cursor:pointer}
-    button.ghost{padding:.55rem .8rem;border-radius:.75rem;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font-size:.85rem}
+    .chat{display:flex;flex-direction:column;gap:.75rem}
+    .msg{
+      border:1px solid var(--line);background:var(--panel2);border-radius:1.05rem;
+      padding:.9rem 1rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;
+    }
+    .msg.user{align-self:flex-end;max-width:86%;background:rgba(37,99,235,.28);border-color:rgba(96,165,250,.42)}
+    .msg.ai{align-self:flex-start;max-width:96%}
+    .msg.err{border-color:rgba(251,113,133,.5);background:rgba(136,19,55,.28)}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.65rem;padding-top:.55rem;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+    .links{display:flex;gap:.4rem;flex-wrap:wrap}
+    .chip{
+      text-decoration:none;font-size:.8rem;padding:.34rem .65rem;border-radius:999px;
+      background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);
+    }
+    .chip:hover{border-color:var(--cyan)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem;margin-top:.65rem}
+    .grid img{width:100%;height:105px;object-fit:cover;border-radius:.65rem;border:1px solid var(--line);background:#070d1f}
 
-    details{border:1px solid var(--line);border-radius:1rem;background:var(--card);padding:.8rem 1rem}
+    .composer{
+      display:flex;gap:.55rem;padding:.55rem;border-radius:1.05rem;
+      border:1px solid var(--line);background:var(--panel);
+    }
+    .composer input{
+      flex:1;min-width:0;border:0;background:transparent;padding:.55rem .65rem;outline:none;
+    }
+
+    details{border:1px solid var(--line);border-radius:1.1rem;background:var(--panel);padding:.85rem 1rem}
     summary{cursor:pointer;font-weight:700}
-    .settings-grid{display:grid;gap:.7rem;margin-top:.75rem}
-    .row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
-    .row label{font-size:.88rem;color:var(--muted);min-width:170px}
-    .hint{font-size:.8rem;color:var(--muted);margin:0}
+    .settings{display:grid;gap:.75rem;margin-top:.85rem}
+    .field{display:grid;grid-template-columns:190px 1fr;gap:.5rem;align-items:center}
+    @media (max-width:640px){.field{grid-template-columns:1fr}}
+    .field input,.field select{
+      padding:.68rem .8rem;border-radius:.75rem;border:1px solid var(--line);background:rgba(6,10,23,.85);
+    }
+    .note{font-size:.8rem;color:var(--muted);margin:0}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
+  <div class="app">
+    <header class="topbar">
+      <div class="title-wrap">
+        <span class="logo-dot" aria-hidden="true"></span>
         <div>
           <h1>The AI X Pro</h1>
-          <p class="sub">Ovozli + matnli yordamchi, rasm/video qidiruv va PWA</p>
+          <p class="sub">Ovozli + matnli yordamchi • Media qidiruv • PWA</p>
         </div>
-        <span class="badge">FREE / PWA</span>
       </div>
-      <div class="row">
-        <button class="ghost" id="installBtn" type="button" hidden>O‘rnatish</button>
-        <button class="ghost" id="clearBtn" type="button">Tozalash</button>
+      <div class="actions">
+        <button class="btn" id="stopBtn" type="button">Ovozni to‘xtat</button>
+        <button class="btn" id="installBtn" type="button" hidden>O‘rnatish</button>
+        <button class="btn danger" id="clearBtn" type="button">Tozalash</button>
       </div>
     </header>
 
-    <section class="orb-box">
-      <button id="mic" class="orb" type="button" aria-label="Gapirish">Gapiring</button>
-      <div id="status" class="status">Sozlamalarda Gemini API kalitni kiriting (yoki savol yozing).</div>
+    <section class="stage">
+      <div class="orb-wrap">
+        <div class="ring" aria-hidden="true"></div>
+        <button id="mic" class="orb" type="button">Gapiring</button>
+      </div>
+      <div id="status" class="status">Tayyor. Sozlamalarda API kalitni tekshiring yoki savol yozing.</div>
+      <div class="pills">
+        <span class="pill" id="modelBadge">Model: gemini-3.5-flash-lite</span>
+        <span class="pill">Kontekstli xotira</span>
+        <span class="pill">Bepul GitHub Pages</span>
+      </div>
     </section>
 
-    <main id="log" class="log" aria-live="polite"></main>
+    <main id="chat" class="chat" aria-live="polite"></main>
 
-    <form id="f">
-      <input id="q" type="text" placeholder="Savol yozing yoki rasm/video qidiring..." autocomplete="off">
-      <button class="send" type="submit">Yuborish</button>
+    <form id="form" class="composer">
+      <input id="q" type="text" placeholder="Savol yozing yoki mavzu kiriting..." autocomplete="off">
+      <button class="btn gold" type="submit">Yuborish</button>
     </form>
 
-    <details>
-      <summary>Sozlamalar (API kalit, ovoz limiti, qidiruv)</summary>
-      <div class="settings-grid">
-        <div class="row">
-          <label for="key">Google AI Studio API Key</label>
-          <input id="key" type="password" placeholder="AIza...">
+    <details id="settingsBox">
+      <summary>Sozlamalar</summary>
+      <div class="settings">
+        <div class="field">
+          <label for="apiKey">Google AI Studio API Key</label>
+          <input id="apiKey" type="password" placeholder="AIza...">
         </div>
-        <div class="row">
-          <label for="fallbackMode">Limit tugasa (TTS)</label>
-          <select id="fallbackMode">
-            <option value="text">Faqat matn (robot ovozsiz)</option>
-            <option value="browser">Brauzer ovozi (zaxira)</option>
+        <div class="field">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (tavsiya)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
           </select>
         </div>
-        <div class="row">
-          <label for="mediaToggle">Rasm va video havolalar</label>
-          <select id="mediaToggle">
-            <option value="on">Yoqilgan (Wikimedia + YouTube/Google)</option>
+        <div class="field">
+          <label for="ttsMode">Ovoz (TTS) rejimi</label>
+          <select id="ttsMode">
+            <option value="auto">Gemini TTS + Brauzer zaxira</option>
+            <option value="browser">Faqat Brauzer ovozi</option>
+            <option value="off">O‘chirilgan (faqat matn)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mediaMode">Rasm va havolalar</label>
+          <select id="mediaMode">
+            <option value="on">Yoqilgan</option>
             <option value="off">O‘chirilgan</option>
           </select>
         </div>
-        <p class="hint">Kalit faqat shu brauzerda (<code>localStorage</code>) saqlanadi. GitHub Pages’da hech qanday pullik server shart emas.</p>
+        <p class="note">API kalit va suhbat tarixi faqat shu qurilmaning <code>localStorage</code>ida saqlanadi.</p>
       </div>
     </details>
   </div>
 
   <script>
     const $ = id => document.getElementById(id);
-    const history = [];
-    let ac, src, rec, recognizing = false, deferredPrompt = null;
+    const STORAGE = {
+      key: 'taix_pro_key',
+      model: 'taix_pro_model',
+      tts: 'taix_pro_tts',
+      media: 'taix_pro_media',
+      hist: 'taix_pro_history'
+    };
 
-    const savedKey = localStorage.getItem('taix_key') || localStorage.getItem('gkey') || '';
-    const savedMode = localStorage.getItem('taix_tts_mode') || 'text';
-    const savedMedia = localStorage.getItem('taix_media') || 'on';
-    $('key').value = savedKey;
-    $('fallbackMode').value = savedMode;
-    $('mediaToggle').value = savedMedia;
+    let history = [];
+    let audioCtx, currentSource, recognizer, listening = false, installPrompt = null;
 
-    $('key').addEventListener('change', () => {
-      localStorage.setItem('taix_key', $('key').value.trim());
-      $('status').textContent = $('key').value.trim() ? 'API kalit saqlandi.' : 'API kalit kiritilmagan.';
-    });
-    $('fallbackMode').addEventListener('change', () => localStorage.setItem('taix_tts_mode', $('fallbackMode').value));
-    $('mediaToggle').addEventListener('change', () => localStorage.setItem('taix_media', $('mediaToggle').value));
-    $('clearBtn').addEventListener('click', () => { history.length = 0; $('log').innerHTML = ''; $('status').textContent = 'Suhbat tozalandi.'; });
+    function loadSettings(){
+      const oldKey = localStorage.getItem('taix_key') || localStorage.getItem('gkey') || '';
+      const key = localStorage.getItem(STORAGE.key) || oldKey;
+      const model = localStorage.getItem(STORAGE.model) || 'gemini-3.5-flash-lite';
+      const tts = localStorage.getItem(STORAGE.tts) || 'auto';
+      const media = localStorage.getItem(STORAGE.media) || 'on';
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      $('installBtn').hidden = false;
-    });
-    $('installBtn').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      $('installBtn').hidden = true;
-    });
+      $('apiKey').value = key;
+      $('model').value = model;
+      $('ttsMode').value = tts;
+      $('mediaMode').value = media;
+      $('modelBadge').textContent = 'Model: ' + model;
 
-    function setOrb(state, text){
+      try {
+        history = JSON.parse(localStorage.getItem(STORAGE.hist) || '[]');
+      } catch { history = []; }
+      history.forEach(item => {
+        const txt = item.parts?.[0]?.text || '';
+        if (txt) renderBubble(item.role === 'user' ? 'user' : 'ai', txt, null, false);
+      });
+    }
+
+    function saveHistory(){
+      try {
+        localStorage.setItem(STORAGE.hist, JSON.stringify(history.slice(-16)));
+      } catch {}
+    }
+
+    function setState(mode, text){
       const orb = $('mic');
       orb.classList.remove('listening', 'speaking');
-      if (state) orb.classList.add(state);
-      orb.textContent = state === 'listening' ? 'Tinglayapman...' : state === 'speaking' ? 'Gapiryapman...' : 'Gapiring';
+      if (mode) orb.classList.add(mode);
+      orb.textContent = mode === 'listening' ? 'Tinglayapman' : mode === 'speaking' ? 'Gapiryapman' : 'Gapiring';
       if (text) $('status').textContent = text;
     }
 
     function stopAudio(){
-      try { src?.stop(); } catch {}
+      try { currentSource?.stop(); } catch {}
       try { window.speechSynthesis?.cancel(); } catch {}
+      setState('', 'Ovoz to‘xtatildi.');
     }
 
-    function addMsg(role, text, media = null){
-      const div = document.createElement('div');
-      div.className = 'msg ' + role;
-      div.textContent = text;
+    function renderBubble(role, text, extra = null, isErr = false){
+      const el = document.createElement('div');
+      el.className = 'msg ' + role + (isErr ? ' err' : '');
+      el.textContent = text;
 
-      if (role === 'ai' && media && $('mediaToggle').value === 'on') {
-        if (media.images?.length) {
+      if (role === 'ai' && !isErr) {
+        if (extra?.images?.length && $('mediaMode').value === 'on') {
           const grid = document.createElement('div');
-          grid.className = 'media-grid';
-          media.images.forEach(img => {
-            const el = document.createElement('img');
-            el.src = img.url;
-            el.alt = img.title || 'Rasm';
-            el.loading = 'lazy';
-            grid.appendChild(el);
+          grid.className = 'grid';
+          extra.images.forEach(img => {
+            const pic = document.createElement('img');
+            pic.src = img.url;
+            pic.alt = img.title || 'Rasm';
+            pic.loading = 'lazy';
+            grid.appendChild(pic);
           });
-          div.appendChild(grid);
+          el.appendChild(grid);
         }
-        const links = document.createElement('div');
-        links.className = 'links';
-        const qEnc = encodeURIComponent(media.query);
-        links.innerHTML = `
-          <a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${qEnc}">YouTube video</a>
-          <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${qEnc}">Google rasmlar</a>
-          <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=${qEnc}">Google qidiruv</a>
-        `;
-        div.appendChild(links);
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn';
+        copyBtn.textContent = 'Nusxalash';
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = 'Nusxalandi';
+            setTimeout(() => (copyBtn.textContent = 'Nusxalash'), 1200);
+          } catch {}
+        };
+        meta.appendChild(copyBtn);
+
+        if (extra?.query && $('mediaMode').value === 'on') {
+          const q = encodeURIComponent(extra.query);
+          const links = document.createElement('div');
+          links.className = 'links';
+          links.innerHTML = `
+            <a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">YouTube</a>
+            <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${q}">Rasmlar</a>
+            <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">Google</a>
+          `;
+          meta.appendChild(links);
+        }
+        el.appendChild(meta);
       }
 
-      $('log').appendChild(div);
-      div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      $('chat').appendChild(el);
+      el.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
 
-    async function fetchWikimediaImages(query){
+    async function searchImages(query){
+      if ($('mediaMode').value !== 'on') return [];
       try {
-        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=400&format=json&origin=*&gsrsearch=${encodeURIComponent(query)}`;
-        const r = await fetch(url);
+        const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=420&format=json&origin=*&gsrsearch=${encodeURIComponent(query)}`;
+        const r = await fetch(u);
         const d = await r.json();
-        const pages = Object.values(d?.query?.pages || {});
-        return pages
+        return Object.values(d?.query?.pages || {})
           .map(p => ({ title: p.title, url: p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url }))
           .filter(x => x.url && /\.(jpe?g|png|webp)$/i.test(x.url));
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
-    async function speakGemini(text, apiKey){
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === 'suspended') await ac.resume();
-      stopAudio();
-      setOrb('speaking', 'Tabiiy ovoz tayyorlanmoqda...');
+    function speakBrowser(text){
+      if (!window.speechSynthesis) return setState('', 'Tayyor.');
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'uz-UZ';
+      u.onend = () => setState('', 'Tayyor.');
+      u.onerror = () => setState('', 'Tayyor.');
+      window.speechSynthesis.speak(u);
+    }
+
+    async function speakText(text, apiKey){
+      const mode = $('ttsMode').value;
+      if (mode === 'off') return setState('', 'Tayyor.');
+      if (mode === 'browser') {
+        setState('speaking', 'Brauzer ovozida o‘qilmoqda...');
+        return speakBrowser(text);
+      }
+
       try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        setState('speaking', 'Ovoz tayyorlanmoqda...');
+
         const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -231,107 +349,119 @@
           })
         });
         const d = await r.json();
-        if (!r.ok) throw new Error(d?.error?.message || ('HTTP ' + r.status));
+        if (!r.ok) throw new Error('TTS');
         const b64 = d?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-        if (!b64) throw new Error('Audio qaytmadi');
+        if (!b64) throw new Error('No audio');
+
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const buf = ac.createBuffer(1, Math.floor(bytes.length / 2), 24000);
+        const buf = audioCtx.createBuffer(1, Math.floor(bytes.length / 2), 24000);
         const ch = buf.getChannelData(0);
         const view = new DataView(bytes.buffer);
         for (let i = 0; i < ch.length; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
-        src = ac.createBufferSource();
-        src.buffer = buf;
-        src.connect(ac.destination);
-        src.onended = () => setOrb('', 'Tayyor.');
-        src.start();
+
+        currentSource = audioCtx.createBufferSource();
+        currentSource.buffer = buf;
+        currentSource.connect(audioCtx.destination);
+        currentSource.onended = () => setState('', 'Tayyor.');
+        currentSource.start();
       } catch {
-        if ($('fallbackMode').value === 'browser' && window.speechSynthesis) {
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'uz-UZ';
-          u.onend = () => setOrb('', 'Tayyor.');
-          window.speechSynthesis.speak(u);
-        } else {
-          setOrb('', 'Ovoz limiti tugadi — faqat matn rejimi faol.');
-        }
+        speakBrowser(text);
       }
     }
 
-    async function ask(prompt){
-      const text = prompt.trim();
+    async function sendPrompt(raw){
+      const text = raw.trim();
       if (!text) return;
-      const apiKey = $('key').value.trim();
+      const apiKey = $('apiKey').value.trim();
       if (!apiKey) {
-        $('status').textContent = 'Avval Sozlamalar bo‘limiga Google AI Studio API kalitni kiriting.';
+        $('settingsBox').open = true;
+        setState('', 'Avval API kalitni kiriting.');
         return;
       }
-      addMsg('user', text);
+
+      const model = $('model').value || 'gemini-3.5-flash-lite';
+      renderBubble('user', text);
       history.push({ role: 'user', parts: [{ text }] });
-      setOrb('listening', 'Javob tayyorlanmoqda...');
+      saveHistory();
+      setState('listening', 'Javob kutilmoqda...');
 
       try {
-        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify({ contents: history.slice(-12) })
         });
         const d = await r.json();
         if (!r.ok) throw new Error(d?.error?.message || ('HTTP ' + r.status));
-        const reply = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || 'Javob bo‘sh.';
-        history.push({ role: 'model', parts: [{ text: reply }] });
 
-        const images = $('mediaToggle').value === 'on' ? await fetchWikimediaImages(text) : [];
-        addMsg('ai', reply, { query: text, images });
-        await speakGemini(reply.slice(0, 900), apiKey);
+        const reply = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim() || 'Javob qaytmadi.';
+        history.push({ role: 'model', parts: [{ text: reply }] });
+        saveHistory();
+
+        const images = await searchImages(text);
+        renderBubble('ai', reply, { query: text, images });
+        await speakText(reply.slice(0, 750), apiKey);
       } catch (err) {
-        setOrb('', 'Xato: ' + err.message);
-        addMsg('ai', 'Xatolik yuz berdi: ' + err.message);
+        history.pop();
+        saveHistory();
+        setState('', 'Xato: ' + err.message);
+        renderBubble('ai', 'Xatolik: ' + err.message, null, true);
       }
     }
 
-    $('f').addEventListener('submit', (e) => {
+    $('apiKey').addEventListener('change', () => {
+      localStorage.setItem(STORAGE.key, $('apiKey').value.trim());
+      setState('', $('apiKey').value.trim() ? 'API kalit saqlandi.' : 'API kalit bo‘sh.');
+    });
+    $('model').addEventListener('change', () => {
+      localStorage.setItem(STORAGE.model, $('model').value);
+      $('modelBadge').textContent = 'Model: ' + $('model').value;
+    });
+    $('ttsMode').addEventListener('change', () => localStorage.setItem(STORAGE.tts, $('ttsMode').value));
+    $('mediaMode').addEventListener('change', () => localStorage.setItem(STORAGE.media, $('mediaMode').value));
+    $('stopBtn').addEventListener('click', stopAudio);
+    $('clearBtn').addEventListener('click', () => {
+      stopAudio();
+      history = [];
+      localStorage.removeItem(STORAGE.hist);
+      $('chat').innerHTML = '';
+      setState('', 'Suhbat tozalandi.');
+    });
+
+    $('form').addEventListener('submit', e => {
       e.preventDefault();
-      const q = $('q').value;
+      const v = $('q').value;
       $('q').value = '';
-      ask(q);
+      sendPrompt(v);
     });
 
     $('mic').addEventListener('click', () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        $('status').textContent = 'Bu brauzerda ovozli kiritish yo‘q — matn yozing.';
-        return;
-      }
-      if (recognizing) { rec?.stop(); return; }
+      if (!SR) return setState('', 'Brauzer ovozli kiritishni qo‘llamaydi.');
+      if (listening) { recognizer?.stop(); return; }
       stopAudio();
-      rec = new SR();
-      rec.lang = 'uz-UZ';
-      rec.interimResults = false;
-      rec.onstart = () => { recognizing = true; setOrb('listening', 'Gapiring...'); };
-      rec.onresult = (ev) => {
-        const transcript = ev.results?.[0]?.[0]?.transcript || '';
-        if (transcript) ask(transcript);
+      recognizer = new SR();
+      recognizer.lang = 'uz-UZ';
+      recognizer.interimResults = false;
+      recognizer.onstart = () => { listening = true; setState('listening', 'Gapiring...'); };
+      recognizer.onresult = ev => {
+        const said = ev.results?.[0]?.[0]?.transcript || '';
+        if (said) sendPrompt(said);
       };
-      rec.onerror = () => { recognizing = false; setOrb('', 'Ovoz aniqlanmadi.'); };
-      rec.onend = () => { recognizing = false; if ($('mic').classList.contains('listening')) setOrb('', 'Tayyor.'); };
-      rec.start();
+      recognizer.onerror = () => { listening = false; setState('', 'Ovoz aniqlanmadi.'); };
+      recognizer.onend = () => { listening = false; if ($('mic').classList.contains('listening')) setState('', 'Tayyor.'); };
+      recognizer.start();
     });
 
-    // Minimal inline PWA manifest (bepul, qo'shimcha faylsiz)
-    const manifest = {
-      name: 'The AI X Pro',
-      short_name: 'AI X Pro',
-      start_url: '.',
-      display: 'standalone',
-      background_color: '#070b16',
-      theme_color: '#0b1020'
-    };
-    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-    const mLink = document.createElement('link');
-    mLink.rel = 'manifest';
-    mLink.href = URL.createObjectURL(mBlob);
-    document.head.appendChild(mLink);
-  </script>
-</body>
-</html>
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      installPrompt = e;
+      $('installBtn').hidden = false;
+    });
+    $('installBtn').addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      i
